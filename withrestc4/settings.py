@@ -20,7 +20,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-1t81*2$0*55=abzer-(s$(%#n@wbux!%=-z7$o4mi1y4u_$h&0'
+import os
+from dotenv import load_dotenv
+load_dotenv()
+SECRET_KEY = os.getenv('SECRET_KEY','django-insecure-default-key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -43,19 +46,19 @@ INSTALLED_APPS = [
 ]
 
 REST_FRAMEWORK = {
-    
+
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        
+
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-    
+
         # 'rest_framework_simplejwt.authentication.JWTStatelessUserAuthentication',
-       
+
     ),
     'DEFAULT_PERMISSION_CLASSES': (
-    
+
         'rest_framework.permissions.IsAuthenticated',
     ),
-    
+
 }
 
 from datetime import timedelta
